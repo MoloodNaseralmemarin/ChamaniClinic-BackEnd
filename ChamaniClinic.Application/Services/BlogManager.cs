@@ -17,7 +17,10 @@ namespace ChamaniClinic.Application.Services
         public async Task<IEnumerable<BlogDto>> GetAllAsync()
         {
             var entities = await _repository.GetAllAsync();
-            return entities.Select(Map);
+            return entities
+                .OrderByDescending(blog => blog.CreatedDate)
+                .ThenByDescending(blog => blog.Id)
+                .Select(Map);
         }
 
         public async Task<BlogDto?> GetByIdAsync(int id)
