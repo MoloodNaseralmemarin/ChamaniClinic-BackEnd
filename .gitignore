@@ -14,7 +14,8 @@
 *.DotSettings.user
 
 # Local configuration and secrets
-**/appsettings.*.local.json
+**/appsettings.*.json
+!**/appsettings.Development.json
 .env
 .env.*
 !.env.example

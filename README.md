@@ -18,6 +18,8 @@ For production, set the environment variable:
 ConnectionStrings__DefaultConnection
 ```
 
+The EF Core design-time factory reads environment variables. Before running `dotnet ef` commands, set `ConnectionStrings__DefaultConnection` in the current shell as well.
+
 Set `Cors:AllowedOrigins` to the exact trusted frontend origins. Do not use wildcard origins for credentialed requests.
 
 ## Run
@@ -29,7 +31,7 @@ dotnet test .\ChamaniClinic.sln --configuration Release
 dotnet run --project .\ChamaniClinic.Api\ChamaniClinic.Api.csproj
 ```
 
-Swagger is enabled only in the Development environment.
+Swagger is enabled only in the Development environment. Deploy the .NET 10 ASP.NET Core runtime/hosting bundle on the production host before switching the application.
 
 ## Public API
 
