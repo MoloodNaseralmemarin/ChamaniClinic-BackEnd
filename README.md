@@ -1,6 +1,6 @@
 # ChamaniClinic Backend
 
-ASP.NET Core 9 Web API using a layered Domain / Application / Infrastructure structure.
+ASP.NET Core 10 Web API using a layered Domain / Application / Infrastructure structure.
 
 ## Configuration
 
