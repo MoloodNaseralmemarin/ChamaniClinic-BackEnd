@@ -1,4 +1,4 @@
-﻿using ChamaniClinic.Application.DTOs;
+using ChamaniClinic.Application.DTOs;
 using ChamaniClinic.Application.Interfaces;
 using ChamaniClinic.Domain.Interfaces;
 
@@ -16,14 +16,26 @@ namespace ChamaniClinic.Application.Services
         public async Task<IEnumerable<BlogDto>> GetAllAsync()
         {
             var entities = await _repository.GetAllAsync();
-            return entities.Select(b => new BlogDto
+            return entities.Select(Map);
+        }
+
+        public async Task<BlogDto?> GetByIdAsync(int id)
+        {
+            var entity = await _repository.GetByIdAsync(id);
+            return entity is null ? null : Map(entity);
+        }
+
+        private static BlogDto Map(Domain.Entities.Blogs.Blog blog)
+        {
+            return new BlogDto
             {
-                CreatedDate = b.CreatedDate,
-                Title = b.Title,
-                ShortDescription = b.ShortDescription,
-                FullDescription= b.FullDescription,
-                ImageUrl=b.ImageUrl
-            });
+                Id = blog.Id,
+                CreatedDate = blog.CreatedDate,
+                Title = blog.Title,
+                ShortDescription = blog.ShortDescription,
+                FullDescription = blog.FullDescription,
+                ImageUrl = blog.ImageUrl
+            };
         }
     }
 }
