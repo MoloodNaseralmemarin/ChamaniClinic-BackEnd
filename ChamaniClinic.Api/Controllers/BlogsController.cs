@@ -1,4 +1,4 @@
-﻿using ChamaniClinic.Application.Interfaces;
+using ChamaniClinic.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ChamaniClinic.APi.Controllers
@@ -15,10 +15,23 @@ namespace ChamaniClinic.APi.Controllers
         }
 
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAll()
         {
             var blogs = await _blogManager.GetAllAsync();
             return Ok(blogs);
+        }
+
+        [HttpGet("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetById(int id)
+        {
+            if (id <= 0)
+                return NotFound();
+
+            var blog = await _blogManager.GetByIdAsync(id);
+            return blog is null ? NotFound() : Ok(blog);
         }
     }
 }
