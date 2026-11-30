@@ -1,5 +1,6 @@
 using ChamaniClinic.Application.DTOs;
 using ChamaniClinic.Application.Interfaces;
+using ChamaniClinic.Domain.Entities.Blogs;
 using ChamaniClinic.Domain.Interfaces;
 
 namespace ChamaniClinic.Application.Services
@@ -25,7 +26,7 @@ namespace ChamaniClinic.Application.Services
             return entity is null ? null : Map(entity);
         }
 
-        private static BlogDto Map(Domain.Entities.Blogs.Blog blog)
+        private static BlogDto Map(Blog blog)
         {
             return new BlogDto
             {
