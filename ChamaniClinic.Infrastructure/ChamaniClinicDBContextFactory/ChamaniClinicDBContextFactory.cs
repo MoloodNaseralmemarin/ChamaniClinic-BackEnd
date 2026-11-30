@@ -12,7 +12,7 @@ public sealed class ChamaniClinicDBContextFactory : IDesignTimeDbContextFactory<
     public ChamaniClinicDBContext CreateDbContext(string[] args)
     {
         var configuration = new ConfigurationBuilder()
-            .AddUserSecrets(ApiUserSecretsId, optional: true)
+            .AddUserSecrets(ApiUserSecretsId, typeof(ChamaniClinicDBContextFactory).Assembly, optional: true)
             .AddEnvironmentVariables()
             .Build();
 
