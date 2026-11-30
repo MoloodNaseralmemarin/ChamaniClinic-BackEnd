@@ -1,19 +1,11 @@
-﻿using ChamaniClinic.Domain.Common;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ChamaniClinic.Domain.Common;
 
-namespace ChamaniClinic.Domain.Entities.Blogs
+namespace ChamaniClinic.Domain.Entities.Blogs;
+
+public class Blog : BaseEntity
 {
-    public class Blog:BaseEntity
-    {
-        public string Title { get; set; }
-        public string ShortDescription { get; set; }
-
-        public string FullDescription { get; set; }
-
-        public string ImageUrl { get; set; }
-    }
+    public string Title { get; set; } = string.Empty;
+    public string ShortDescription { get; set; } = string.Empty;
+    public string FullDescription { get; set; } = string.Empty;
+    public string ImageUrl { get; set; } = string.Empty;
 }
