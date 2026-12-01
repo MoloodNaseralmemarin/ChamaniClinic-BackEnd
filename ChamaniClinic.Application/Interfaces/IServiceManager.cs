@@ -1,15 +1,8 @@
-﻿using ChamaniClinic.Application.DTOs;
-using ChamaniClinic.Domain.Entities.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ChamaniClinic.Application.DTOs;
 
-namespace ChamaniClinic.Application.Interfaces
+namespace ChamaniClinic.Application.Interfaces;
+
+public interface IServiceManager
 {
-    public interface IServiceManager
-    {
-        Task<IEnumerable<ServiceDto>> GetAllAsync();
-    }
+    Task<IEnumerable<ServiceDto>> GetAllAsync();
 }

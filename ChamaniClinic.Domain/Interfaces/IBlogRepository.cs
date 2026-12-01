@@ -1,14 +1,8 @@
-﻿using ChamaniClinic.Domain.Entities.Blogs;
-using ChamaniClinic.Domain.Entities.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ChamaniClinic.Domain.Entities.Blogs;
 
-namespace ChamaniClinic.Domain.Interfaces
+namespace ChamaniClinic.Domain.Interfaces;
+
+public interface IBlogRepository : IGenericRepository<Blog>
 {
-    public interface IBlogRepository : IGenericRepository<Blog>
-    {
-    }
+    Task<(IReadOnlyList<Blog> Items, int TotalCount)> GetPageAsync(int skip, int take);
 }

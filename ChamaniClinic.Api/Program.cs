@@ -1,4 +1,4 @@
-﻿using ChamaniClinic.Application.Interfaces;
+using ChamaniClinic.Application.Interfaces;
 using ChamaniClinic.Application.Services;
 using ChamaniClinic.Domain.Interfaces;
 using ChamaniClinic.Infrastructure.DBContext;
@@ -7,62 +7,93 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ────── Configuration ──────
-builder.Configuration
-    .SetBasePath(Directory.GetCurrentDirectory())
-    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-    .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: true);
-
-// ────── Services ──────
 builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-builder.Services.AddOpenApi();
-
-// ────── Database Context ──────
-builder.Services.AddDbContext<ChamaniClinicDBContext>(options =>
+builder.Services.AddProblemDetails(options =>
 {
-    var connectionString = builder.Configuration.GetConnectionString("Development");
-    if (string.IsNullOrWhiteSpace(connectionString))
-        throw new ArgumentNullException(nameof(connectionString), "Connection string is null or empty.");
-    options.UseSqlServer(connectionString);
+    options.CustomizeProblemDetails = context =>
+    {
+        context.ProblemDetails.Extensions["traceId"] = context.HttpContext.TraceIdentifier;
+    };
 });
 
-// ────── Dependency Injection ──────
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>() ?? [];
+
+if (allowedOrigins.Length == 0)
+{
+    throw new InvalidOperationException("Cors:AllowedOrigins must contain at least one trusted origin.");
+}
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ClinicWebsite", policy =>
+    {
+        policy
+            .WithOrigins(allowedOrigins)
+            .WithMethods("GET")
+            .WithHeaders("Accept", "Content-Type");
+    });
+});
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Database connection is not configured. Set ConnectionStrings:DefaultConnection using User Secrets or environment variables.");
+}
+
+builder.Services.AddDbContext<ChamaniClinicDBContext>(options =>
+    options.UseSqlServer(connectionString));
+
 builder.Services.AddScoped<IServiceRepository, ServiceRepository>();
 builder.Services.AddScoped<IServiceManager, ServiceManager>();
-
 builder.Services.AddScoped<IBlogRepository, BlogRepository>();
 builder.Services.AddScoped<IBlogManager, BlogManager>();
-
 builder.Services.AddScoped<ICertificateRepository, CertificateRepository>();
 builder.Services.AddScoped<ICertificateManager, CertificateManager>();
 
-// ────── Build App ──────
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddEndpointsApiExplorer();
+    builder.Services.AddSwaggerGen();
+}
+
 var app = builder.Build();
 
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
+    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    context.Response.Headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+    await next();
+});
+
+app.UseCors("ClinicWebsite");
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-// ────── Middleware ──────
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(c =>
+    app.UseSwaggerUI(options =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
-        c.RoutePrefix = "swagger"; // مسیر پیشفرض swagger/index.html
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "ChamaniClinic API V1");
+        options.RoutePrefix = "swagger";
     });
 }
 
-app.UseCors(builder => builder
-    .WithOrigins("https://dr-vahidchamani.ir")
-    .AllowAnyMethod()
-    .AllowAnyHeader()
-    .WithCredentials();
-
-app.UseHttpsRedirection();
-app.UseAuthorization();
 app.MapControllers();
 
 app.Run();

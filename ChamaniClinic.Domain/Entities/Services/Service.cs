@@ -1,16 +1,9 @@
-﻿
 using ChamaniClinic.Domain.Common;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ChamaniClinic.Domain.Entities.Services
+namespace ChamaniClinic.Domain.Entities.Services;
+
+public class Service : BaseEntity
 {
-    public class Service:BaseEntity
-    {
-        public string Title {  get; set; }
-        public string Description { get; set; }
-    }
+    public string Title { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
 }

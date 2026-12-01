@@ -1,14 +1,8 @@
-﻿using ChamaniClinic.Application.DTOs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ChamaniClinic.Application.DTOs;
 
-namespace ChamaniClinic.Application.Interfaces
+namespace ChamaniClinic.Application.Interfaces;
+
+public interface ICertificateManager
 {
-    public interface ICertificateManager
-    {
-        Task<IEnumerable<CertificateDto>> GetAllAsync();
-    }
+    Task<IEnumerable<CertificateDto>> GetAllAsync();
 }

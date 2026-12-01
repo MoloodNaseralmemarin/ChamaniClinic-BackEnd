@@ -1,19 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace ChamaniClinic.Application.DTOs
 {
     public class BlogDto
     {
+        public int Id { get; set; }
         public DateTime CreatedDate { get; set; }
-        public string Title { get; set; }
-        public string ShortDescription { get; set; }
-
-        public string FullDescription { get; set; }
-
-        public string ImageUrl { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public string ShortDescription { get; set; } = string.Empty;
+        public string FullDescription { get; set; } = string.Empty;
+        public string ImageUrl { get; set; } = string.Empty;
     }
 }
