@@ -6,20 +6,19 @@ namespace ChamaniClinic.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public sealed class ServicesController : ControllerBase
+public sealed class ServicesController(IServiceManager serviceManager) : ControllerBase
 {
-    private readonly IServiceManager _serviceManager;
-
-    public ServicesController(IServiceManager serviceManager)
-    {
-        _serviceManager = serviceManager;
-    }
-
     [HttpGet]
     [ProducesResponseType(typeof(IEnumerable<ServiceDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IEnumerable<ServiceDto>>> GetAll()
+        => Ok(await serviceManager.GetAllAsync());
+
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(ServiceDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ServiceDto>> GetById(int id)
     {
-        var services = await _serviceManager.GetAllAsync();
-        return Ok(services);
+        var service = await serviceManager.GetByIdAsync(id);
+        return service is null ? NotFound() : Ok(service);
     }
 }

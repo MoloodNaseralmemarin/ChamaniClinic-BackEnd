@@ -8,124 +8,87 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace ChamaniClinic.Infrastructure.Migrations
+namespace ChamaniClinic.Infrastructure.Migrations;
+
+[DbContext(typeof(ChamaniClinicDBContext))]
+partial class ChamaniClinicDBContextModelSnapshot : ModelSnapshot
 {
-    [DbContext(typeof(ChamaniClinicDBContext))]
-    partial class ChamaniClinicDBContextModelSnapshot : ModelSnapshot
+    protected override void BuildModel(ModelBuilder modelBuilder)
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
-        {
 #pragma warning disable 612, 618
-            modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
+        modelBuilder
+            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("Relational:MaxIdentifierLength", 128);
+        SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+        modelBuilder.Entity("ChamaniClinic.Domain.Entities.Blogs.Blog", b =>
+        {
+            b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
+            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+            b.Property<DateTime>("CreatedDate").HasColumnType("datetime2");
+            b.Property<string>("FullDescription").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("ImageUrl").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<bool>("IsDeleted").HasColumnType("bit");
+            b.Property<DateTime?>("ModifiedDate").HasColumnType("datetime2");
+            b.Property<string>("ShortDescription").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("Title").IsRequired().HasColumnType("nvarchar(max)");
+            b.HasKey("Id");
+            b.HasQueryFilter((ChamaniClinic.Domain.Entities.Blogs.Blog entity) => !entity.IsDeleted);
+            b.ToTable("Blogs");
+        });
 
-            modelBuilder.Entity("ChamaniClinic.Domain.Entities.Blogs.Blog", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+        modelBuilder.Entity("ChamaniClinic.Domain.Entities.ImageGallery.ImageGalleryItem", b =>
+        {
+            b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
+            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+            b.Property<DateTime>("CreatedDate").HasColumnType("datetime2");
+            b.Property<string>("ImageUrl").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<bool>("IsDeleted").HasColumnType("bit");
+            b.Property<DateTime?>("ModifiedDate").HasColumnType("datetime2");
+            b.Property<string>("Title").IsRequired().HasColumnType("nvarchar(max)");
+            b.HasKey("Id");
+            b.HasQueryFilter((ChamaniClinic.Domain.Entities.ImageGallery.ImageGalleryItem entity) => !entity.IsDeleted);
+            b.ToTable("ImageGallery");
+        });
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+        modelBuilder.Entity("ChamaniClinic.Domain.Entities.Services.Service", b =>
+        {
+            b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
+            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+            b.Property<DateTime>("CreatedDate").HasColumnType("datetime2");
+            b.Property<string>("Description").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<bool>("IsDeleted").HasColumnType("bit");
+            b.Property<DateTime?>("ModifiedDate").HasColumnType("datetime2");
+            b.Property<string>("Title").IsRequired().HasColumnType("nvarchar(max)");
+            b.HasKey("Id");
+            b.HasQueryFilter((ChamaniClinic.Domain.Entities.Services.Service entity) => !entity.IsDeleted);
+            b.ToTable("Services");
+        });
 
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("FullDescription")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTime?>("ModifiedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("ShortDescription")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasQueryFilter((ChamaniClinic.Domain.Entities.Blogs.Blog entity) => !entity.IsDeleted);
-
-                    b.ToTable("Blogs");
-                });
-
-            modelBuilder.Entity("ChamaniClinic.Domain.Entities.Certificates.Certificate", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("ImageUrl")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTime?>("ModifiedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasQueryFilter((ChamaniClinic.Domain.Entities.Certificates.Certificate entity) => !entity.IsDeleted);
-
-                    b.ToTable("Certificates");
-                });
-
-            modelBuilder.Entity("ChamaniClinic.Domain.Entities.Services.Service", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTime?>("ModifiedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasQueryFilter((ChamaniClinic.Domain.Entities.Services.Service entity) => !entity.IsDeleted);
-
-                    b.ToTable("Services");
-                });
+        modelBuilder.Entity("ChamaniClinic.Domain.Entities.SiteSettings.SiteSettings", b =>
+        {
+            b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
+            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+            b.Property<string>("Address").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("AttributionText").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("AttributionUrl").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<DateTime>("CreatedDate").HasColumnType("datetime2");
+            b.Property<string>("ClinicName").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("DoctorDesktopImageUrl").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("DoctorMobileImageUrl").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("FooterImageUrl").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("HeroDesktopImageUrl").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("HeroMobileImageUrl").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("InstagramUrl").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<bool>("IsDeleted").HasColumnType("bit");
+            b.Property<string>("LogoUrl").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<DateTime?>("ModifiedDate").HasColumnType("datetime2");
+            b.Property<string>("PhoneNumber").IsRequired().HasColumnType("nvarchar(max)");
+            b.Property<string>("ReceptionSchedule").IsRequired().HasColumnType("nvarchar(max)");
+            b.HasKey("Id");
+            b.HasQueryFilter((ChamaniClinic.Domain.Entities.SiteSettings.SiteSettings entity) => !entity.IsDeleted);
+            b.ToTable("SiteSettings");
+        });
 #pragma warning restore 612, 618
-        }
     }
 }

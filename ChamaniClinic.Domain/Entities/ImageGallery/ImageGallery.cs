@@ -1,8 +1,8 @@
 using ChamaniClinic.Domain.Common;
 
-namespace ChamaniClinic.Domain.Entities.Certificates;
+namespace ChamaniClinic.Domain.Entities.ImageGallery;
 
-public class Certificate : BaseEntity
+public sealed class ImageGalleryItem : BaseEntity
 {
     public string ImageUrl { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;

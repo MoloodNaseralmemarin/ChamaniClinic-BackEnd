@@ -1,37 +1,29 @@
-﻿using ChamaniClinic.Application.DTOs;
+using ChamaniClinic.Application.DTOs;
 using ChamaniClinic.Application.Interfaces;
 using ChamaniClinic.Domain.Entities.Services;
 using ChamaniClinic.Domain.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace ChamaniClinic.Application.Services
+namespace ChamaniClinic.Application.Services;
+
+public sealed class ServiceManager(IServiceRepository repository) : IServiceManager
 {
-    // Application/Services/ServiceManager.cs
-    public class ServiceManager : IServiceManager
+    public async Task<IEnumerable<ServiceDto>> GetAllAsync()
     {
-        private readonly IServiceRepository _repository;
-
-        public ServiceManager(IServiceRepository repository)
-        {
-            _repository = repository;
-        }
-
-        public async Task<IEnumerable<ServiceDto>> GetAllAsync()
-        {
-            var entities = await _repository.GetAllAsync();
-            return entities.Select(s => new ServiceDto
-            {
-                Title = s.Title,
-                Description = s.Description
-            });
-        }
-
-
+        var items = await repository.GetAllAsync();
+        return items.Select(Map).ToArray();
     }
 
+    public async Task<ServiceDto?> GetByIdAsync(int id)
+    {
+        if (id <= 0) return null;
+        var item = await repository.GetByIdAsync(id);
+        return item is null ? null : Map(item);
+    }
 
+    private static ServiceDto Map(Service item) => new()
+    {
+        Id = item.Id,
+        Title = item.Title,
+        Description = item.Description
+    };
 }
