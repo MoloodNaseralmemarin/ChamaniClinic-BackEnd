@@ -2,7 +2,7 @@ using ChamaniClinic.Application.DTOs;
 
 namespace ChamaniClinic.Application.Interfaces;
 
-public interface ICertificateManager
+public interface ISiteSettingsManager
 {
-    Task<IEnumerable<CertificateDto>> GetAllAsync();
+    Task<SiteSettingsDto?> GetPublicAsync();
 }

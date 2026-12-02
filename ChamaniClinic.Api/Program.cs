@@ -11,47 +11,30 @@ builder.Services.AddControllers();
 builder.Services.AddProblemDetails(options =>
 {
     options.CustomizeProblemDetails = context =>
-    {
         context.ProblemDetails.Extensions["traceId"] = context.HttpContext.TraceIdentifier;
-    };
 });
 
-var allowedOrigins = builder.Configuration
-    .GetSection("Cors:AllowedOrigins")
-    .Get<string[]>() ?? [];
-
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 if (allowedOrigins.Length == 0)
-{
     throw new InvalidOperationException("Cors:AllowedOrigins must contain at least one trusted origin.");
-}
 
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("ClinicWebsite", policy =>
-    {
-        policy
-            .WithOrigins(allowedOrigins)
-            .WithMethods("GET")
-            .WithHeaders("Accept", "Content-Type");
-    });
-});
+builder.Services.AddCors(options => options.AddPolicy("ClinicWebsite", policy =>
+    policy.WithOrigins(allowedOrigins).WithMethods("GET").WithHeaders("Accept", "Content-Type")));
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 if (string.IsNullOrWhiteSpace(connectionString))
-{
-    throw new InvalidOperationException(
-        "Database connection is not configured. Set ConnectionStrings:DefaultConnection using User Secrets or environment variables.");
-}
+    throw new InvalidOperationException("Database connection is not configured. Set ConnectionStrings:DefaultConnection using User Secrets or environment variables.");
 
-builder.Services.AddDbContext<ChamaniClinicDBContext>(options =>
-    options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<ChamaniClinicDBContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddScoped<IServiceRepository, ServiceRepository>();
 builder.Services.AddScoped<IServiceManager, ServiceManager>();
 builder.Services.AddScoped<IBlogRepository, BlogRepository>();
 builder.Services.AddScoped<IBlogManager, BlogManager>();
-builder.Services.AddScoped<ICertificateRepository, CertificateRepository>();
-builder.Services.AddScoped<ICertificateManager, CertificateManager>();
+builder.Services.AddScoped<IImageGalleryRepository, ImageGalleryRepository>();
+builder.Services.AddScoped<IImageGalleryManager, ImageGalleryManager>();
+builder.Services.AddScoped<ISiteSettingsRepository, SiteSettingsRepository>();
+builder.Services.AddScoped<ISiteSettingsManager, SiteSettingsManager>();
 
 if (builder.Environment.IsDevelopment())
 {
@@ -60,15 +43,9 @@ if (builder.Environment.IsDevelopment())
 }
 
 var app = builder.Build();
-
 app.UseExceptionHandler();
 app.UseStatusCodePages();
-
-if (!app.Environment.IsDevelopment())
-{
-    app.UseHsts();
-}
-
+if (!app.Environment.IsDevelopment()) app.UseHsts();
 app.UseHttpsRedirection();
 
 app.Use(async (context, next) =>
@@ -95,5 +72,4 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapControllers();
-
 app.Run();
