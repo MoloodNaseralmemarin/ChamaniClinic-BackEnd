@@ -18,5 +18,6 @@
   <ItemGroup>
     <ProjectReference Include="..\ChamaniClinic.Domain\ChamaniClinic.Domain.csproj" />
     <ProjectReference Include="..\ChamaniClinic.Infrastructure\ChamaniClinic.Infrastructure.csproj" />
+    <ProjectReference Include="..\ChamaniClinic.Application\ChamaniClinic.Application.csproj" />
   </ItemGroup>
 </Project>

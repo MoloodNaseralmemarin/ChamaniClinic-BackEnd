@@ -26,8 +26,23 @@ public sealed class BlogManager : IBlogManager
 
     public async Task<PagedResultDto<BlogDto>> GetPagedAsync(int page, int pageSize)
     {
-        var skip = checked((page - 1) * pageSize);
-        var (items, totalCount) = await _repository.GetPageAsync(skip, pageSize);
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 50);
+
+        var (items, totalCount) = await _repository.GetPageAsync((page - 1) * pageSize, pageSize);
+        var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+        // Deep links can outlive the posts they pointed at: show the last page
+        // instead of an empty one when the requested page no longer exists.
+        if (totalPages == 0)
+        {
+            page = 1;
+        }
+        else if (page > totalPages)
+        {
+            page = totalPages;
+            (items, totalCount) = await _repository.GetPageAsync((page - 1) * pageSize, pageSize);
+        }
 
         return new PagedResultDto<BlogDto>
         {
@@ -35,7 +50,7 @@ public sealed class BlogManager : IBlogManager
             Page = page,
             PageSize = pageSize,
             TotalCount = totalCount,
-            TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize)
+            TotalPages = totalPages
         };
     }
 
